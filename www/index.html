@@ -8,8 +8,13 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><p style="color:#fff;padding:24px">Cargando…</p></div>
 <nav id="nav"></nav>
+<script>
+function showErr(t){var d=document.createElement('pre');d.style.cssText='color:#fff;background:#8b1d1d;padding:14px;margin:0;white-space:pre-wrap;font-size:13px';d.textContent='Error: '+t;document.body.insertBefore(d,document.body.firstChild)}
+window.addEventListener('error',function(e){showErr(e.target&&e.target.src?'No se pudo cargar '+e.target.src:e.message+' ('+(e.filename||'')+':'+e.lineno+')')},true);
+window.addEventListener('unhandledrejection',function(e){showErr(String(e.reason&&e.reason.message||e.reason))});
+</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
